@@ -127,7 +127,7 @@ Type or paste the following line in the Console and press **Enter**:
 
 ``` r
 
-BycatchEstimatorApp::run_bycatch_app()
+BycatchAppICCAT::run_bycatch_app()
 ```
 
 The app opens in your default web browser. Starting the app can take a
