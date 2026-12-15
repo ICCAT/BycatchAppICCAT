@@ -9,8 +9,12 @@ server <- function(input, output, session) {
   outDir <- file.path(tempdir(), session$token)
   dir.create(outDir)
   #print(outDir)
+  res_prefix <- paste0("report_", session$token)
+  addResourcePath(prefix = res_prefix, directoryPath = outDir)
+  
   #Automatically destroyed when they close the browser
   session$onSessionEnded(function() {
+    removeResourcePath(res_prefix)
     unlink(outDir, recursive = TRUE, force = TRUE)
   })
   
@@ -111,7 +115,8 @@ server <- function(input, output, session) {
   datachecksResults_SERVER(
     "datachecks_results",
     bycatchSetup = setup_datachecks_SERVER,
-    outDir = outDir
+    outDir = outDir,
+    res_prefix = res_prefix
   )
   
   observeEvent(setup_datachecks_SERVER()$active, {
@@ -140,7 +145,8 @@ server <- function(input, output, session) {
   designResults_SERVER(
     "designResults_module",
     inputSpecifications = design_specifications_SERVER,
-    outDir = outDir
+    outDir = outDir,
+    res_prefix = res_prefix
   )
   
   observeEvent(design_specifications_SERVER(), {

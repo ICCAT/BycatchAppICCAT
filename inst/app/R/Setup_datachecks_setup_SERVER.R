@@ -13,8 +13,8 @@ datachecksSetup_SERVER <- function(id, observerdataInput = reactive(NULL), logbo
       #---------------------------
       #Input constraints on nchar
       #---------------------------
-      shinyjs::runjs("$('#datachecks_setup-spp_name').attr('maxlength', 20)")
-      shinyjs::runjs("$('#datachecks_setup-spp_scientificname').attr('maxlength', 20)")
+      shinyjs::runjs("$('#datachecks_setup-spp_name').attr('maxlength', 100)")
+      shinyjs::runjs("$('#datachecks_setup-spp_scientificname').attr('maxlength', 100)")
       shinyjs::runjs("$('#datachecks_setup-datachecks_name').attr('maxlength', 50)")
       
       #-----------------------------
